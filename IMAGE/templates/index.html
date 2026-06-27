@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Live Image Editor</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🖼 Live Image Editor</h1>
+
+<div class="upload-box">
+
+<input type="file" id="imageInput" accept="image/*">
+
+<button onclick="uploadImage()">Upload Image</button>
+
+<button onclick="resetEditor()">Reset</button>
+
+</div>
+
+<div class="preview">
+
+<img id="preview" src="" alt="Preview">
+
+</div>
+
+<div class="controls">
+
+<label>Brightness</label>
+
+<input
+type="range"
+id="brightness"
+min="0"
+max="2"
+step="0.1"
+value="1">
+
+<label>Contrast</label>
+
+<input
+type="range"
+id="contrast"
+min="0"
+max="2"
+step="0.1"
+value="1">
+
+<label>Rotate</label>
+
+<input
+type="range"
+id="rotate"
+min="0"
+max="360"
+step="1"
+value="0">
+
+<label>Flip</label>
+
+<select id="flip">
+
+<option value="none">None</option>
+<option value="horizontal">Horizontal</option>
+<option value="vertical">Vertical</option>
+
+</select>
+
+<label>
+
+<input type="checkbox" id="grayscale">
+
+Grayscale
+
+</label>
+
+<label>
+
+<input type="checkbox" id="blur">
+
+Blur
+
+</label>
+
+<br><br>
+
+<button onclick="saveImage()">
+
+💾 Save Image
+
+</button>
+
+<br><br>
+
+<a
+id="downloadBtn"
+href="#"
+download
+style="display:none;">
+
+<button>
+
+⬇ Download Image
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+<!-- External JavaScript -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
